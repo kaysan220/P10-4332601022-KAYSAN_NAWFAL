@@ -19,21 +19,17 @@ def cek_ports():
         for port in ports:
             print("-", port)
         
-# Fungsi menampilkan hash SHA-256
+# Fungsi menampilkan hash SHA-256 dari file ports.txt
 def tampilan_hash():
-    nama_berkas = input("Masukkan nama berkas : ").strip()
-    
-    if not nama_berkas:
-        print("Nama berkas tidak boleh kosong.")
-        return
+    nama_berkas = "ports.txt"
     
     if not os.path.isfile(nama_berkas):
         print(f"Berkas '{nama_berkas}' tidak ditemukan.")
         return
     
     try:
-        hasil_hash = hitung_hash(nama_berkas)
-        print(f"Hash SHA-256 dari '{nama_berkas}': {hasil_hash}")
+        hash_berkas = hitung_hash(nama_berkas)
+        print(f"Hash SHA-256 dari '{nama_berkas}': {hash_berkas}")
         
     except OSError as error:
         print(f"Gagal memproses berkas: {error}")
@@ -41,7 +37,7 @@ def tampilan_hash():
 
 # Fungsi menampilkan integritas berkas
 def cek_integritas_berkas():
-    nama_berkas = input("Masukkan nama berkas : ").strip()
+    nama_berkas = "ports.txt"
     
     if not nama_berkas:
         print("Nama berkas tidak boleh kosong.")
@@ -54,7 +50,7 @@ def cek_integritas_berkas():
     try:
         hash_sekarang = hitung_hash(nama_berkas)
         
-        nama_baseline = "baseline-" + os.path.basename(nama_berkas)
+        nama_baseline = "baseline-" + os.path.basename(nama_berkas) + ""
         
         if not os.path.exists(nama_baseline):
             with open(nama_baseline, "w") as baseline_file:
